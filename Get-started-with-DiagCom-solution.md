@@ -8,4 +8,15 @@
 A swagger page with API documentation of the DiagCom service will be loaded
 
 
-   
+## DiagCom Solution structure   
+
+The provided solution has 8 main projects:
+
+- DiagCom.RestApi - represents the Rest APi wrapper of DiagCom. It is responsible for starting the service on a specified host and resolving project dependencies.
+- DiagCom.Commands - can be imported and used without RestApi. It contains predefined vehicle commands, connections and running context.
+- DiagCom.Uds - Contains logic related to diagnostic services, and retries on the UDP level.
+- DiagCom.Doip - Handles Doip Request/Response
+- DiagCom.LocalCommunication - Contains connection logic and processing of Diagnostic messages received from vehicle
+- DiagComSetup - The project is to build the DiagCom installer. Wixtoolset extension needs to be available in VS. This can be found in the Visual Studio tab Extension -> Manage Extensions
+- Logging - has two methods to log both done via Nlog (https://nlog-project.org/). The first is logging into the log file "SystemLog.log". This logging begins when the DiagCom service starts. SystemLog logs the general flow for DiagCom. The configuration of the log rules is static in the "nlog.config" file in the RestApi project. The second logging method is for "Vin Logs" These logs ISO14229. The configuration is dynamic at LogHandler.StartLogging().
+- CustomActions - There is a Cors certificate required to run DiagCom as Service. It is created as a custom action during DiagCom installation.
